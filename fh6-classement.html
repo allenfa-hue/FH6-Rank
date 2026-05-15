@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FH6 — Classement Chrono Communautaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-bg:           #080808;
+  --color-surface:      #0f0f0f;
+  --color-surface-2:    #161616;
+  --color-surface-3:    #1e1e1e;
+  --color-border:       rgba(255,255,255,0.07);
+  --color-divider:      rgba(255,255,255,0.04);
+  --color-text:         #f0f0f0;
+  --color-text-muted:   #888;
+  --color-text-faint:   #444;
+  --color-red:          #E8001C;
+  --color-red-hover:    #ff1a33;
+  --color-red-glow:     rgba(232,0,28,0.25);
+  --color-red-subtle:   rgba(232,0,28,0.08);
+  --color-gold:         #c9a84c;
+  --color-gold-glow:    rgba(201,168,76,0.3);
+  --color-accent:       #00c8e0;
+  --font-display:       'Bebas Neue', sans-serif;
+  --font-body:          'Rajdhani', sans-serif;
+  --font-jp:            'Noto Sans JP', sans-serif;
+  --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
+  --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
+  --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
+  --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
+  --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
+  --text-hero: clamp(3rem,     0.5rem  + 7vw,    7rem);
+  --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem;
+  --space-4: 1rem;    --space-6: 1.5rem;  --space-8: 2rem;
+  --space-10: 2.5rem; --space-12: 3rem;   --space-16: 4rem;
+  --radius-sm: 0.25rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+  --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(255,255,255,0.012) 80px, rgba(255,255,255,0.012) 81px),
+    repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(255,255,255,0.012) 80px, rgba(255,255,255,0.012) 81px);
+  pointer-events: none; z-index: 0;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  padding: var(--space-12) var(--space-8) var(--space-10);
+  text-align: center;
+  overflow: hidden; z-index: 1;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse at center, var(--color-red-glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-jp {
+  font-family: var(--font-jp); font-size: var(--text-xs);
+  letter-spacing: 0.4em; color: var(--color-red);
+  margin-bottom: var(--space-3); opacity: 0.9;
+}
+.hero-logo {
+  display: flex; align-items: center; justify-content: center;
+  gap: var(--space-4); margin-bottom: var(--space-2);
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: 0.9; letter-spacing: 0.04em;
+  background: linear-gradient(180deg, #ffffff 0%, #aaaaaa 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin-bottom: var(--space-1);
+}
+.hero-title span {
+  background: linear-gradient(180deg, var(--color-red) 0%, #900010 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-subtitle {
+  font-family: var(--font-display); font-size: var(--text-xl);
+  letter-spacing: 0.15em; color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+}
+.hero-desc {
+  font-size: var(--text-sm); color: var(--color-text-muted);
+  letter-spacing: 0.08em; max-width: 480px;
+  margin: 0 auto var(--space-6); line-height: 1.7;
+}
+.hero-line {
+  width: 120px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-red), transparent);
+  margin: 0 auto var(--space-8);
+}
+
+/* TABS */
+.nav-tabs {
+  display: flex; justify-content: center; gap: var(--space-2);
+  padding: 0 var(--space-4) var(--space-8);
+  position: relative; z-index: 1;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  font-family: var(--font-display); font-size: var(--text-lg);
+  letter-spacing: 0.12em; padding: var(--space-2) var(--space-8);
+  background: var(--color-surface-2); border: 1px solid var(--color-border);
+  color: var(--color-text-muted); cursor: pointer;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: all var(--transition);
+}
+.tab-btn:hover { color: var(--color-text); border-color: rgba(255,255,255,0.2); background: var(--color-surface-3); }
+.tab-btn.active {
+  background: var(--color-red); border-color: var(--color-red); color: #fff;
+  box-shadow: 0 0 20px var(--color-red-glow), 0 0 40px var(--color-red-glow);
+}
+
+/* MAIN */
+.container {
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 var(--space-4) var(--space-16);
+  position: relative; z-index: 1;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* MVP */
+.mvp-section-title {
+  font-family: var(--font-display); font-size: var(--text-2xl);
+  letter-spacing: 0.1em; text-align: center; margin-bottom: var(--space-2);
+  background: linear-gradient(90deg, var(--color-gold), #fff, var(--color-gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.mvp-section-sub {
+  text-align: center; font-size: var(--text-sm); color: var(--color-text-muted);
+  letter-spacing: 0.12em; margin-bottom: var(--space-8); font-family: var(--font-jp);
+}
+.mvp-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: var(--space-4);
+}
+.mvp-card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-gold);
+  padding: var(--space-4) var(--space-6); position: relative; overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+.mvp-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 60px;
+  background: linear-gradient(180deg, var(--color-gold-glow), transparent); pointer-events: none;
+}
+.mvp-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.4), 0 0 20px var(--color-gold-glow); }
+.mvp-card-cat { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-gold); letter-spacing: 0.15em; margin-bottom: var(--space-1); }
+.mvp-card-label { font-size: var(--text-xs); color: var(--color-text-faint); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: var(--space-3); font-family: var(--font-jp); }
+.mvp-crown { position: absolute; top: var(--space-3); right: var(--space-4); font-size: 1.4rem; opacity: 0.7; }
+.mvp-name { font-family: var(--font-display); font-size: var(--text-lg); color: #fff; letter-spacing: 0.08em; margin-bottom: var(--space-1); }
+.mvp-car { font-size: var(--text-xs); color: var(--color-text-muted); letter-spacing: 0.05em; margin-bottom: var(--space-1); }
+.mvp-time { font-family: var(--font-display); font-size: var(--text-base); color: var(--color-red); letter-spacing: 0.12em; }
+.mvp-empty { color: var(--color-text-faint); font-size: var(--text-sm); font-style: italic; letter-spacing: 0.05em; margin-top: var(--space-2); }
+
+/* RANKINGS */
+.ranking-section-title { font-family: var(--font-display); font-size: var(--text-2xl); letter-spacing: 0.1em; text-align: center; margin-bottom: var(--space-2); color: #fff; }
+.ranking-section-sub { text-align: center; font-size: var(--text-sm); color: var(--color-text-muted); letter-spacing: 0.12em; margin-bottom: var(--space-8); font-family: var(--font-jp); }
+.category-block { margin-bottom: var(--space-10); }
+.category-header { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border); }
+.category-name { font-family: var(--font-display); font-size: var(--text-2xl); letter-spacing: 0.15em; color: var(--color-red); text-shadow: 0 0 20px var(--color-red-glow); }
+.category-jp { font-family: var(--font-jp); font-size: var(--text-xs); color: var(--color-text-faint); letter-spacing: 0.2em; }
+.category-count { margin-left: auto; font-size: var(--text-xs); color: var(--color-text-faint); letter-spacing: 0.1em; }
+.ranking-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.ranking-table thead th { font-family: var(--font-jp); font-size: var(--text-xs); letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-text-faint); padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--color-border); text-align: left; font-weight: 400; }
+.ranking-table thead th:last-child { text-align: right; }
+.ranking-table tbody tr { border-bottom: 1px solid var(--color-divider); transition: background var(--transition); }
+.ranking-table tbody tr:hover { background: var(--color-surface-2); }
+.ranking-table tbody td { padding: var(--space-3) var(--space-4); vertical-align: middle; font-variant-numeric: tabular-nums; }
+.ranking-table tbody td:last-child { text-align: right; font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-accent); letter-spacing: 0.1em; }
+.pos { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; font-family: var(--font-display); font-size: var(--text-base); letter-spacing: 0; border-radius: var(--radius-sm); background: var(--color-surface-3); color: var(--color-text-muted); }
+.pos-1 { background: linear-gradient(135deg, #c9a84c, #f5d688); color: #1a1000; box-shadow: 0 0 12px var(--color-gold-glow); }
+.pos-2 { background: linear-gradient(135deg, #7a8a96, #b0bec8); color: #0a0f14; }
+.pos-3 { background: linear-gradient(135deg, #8a4a20, #c87840); color: #fff; }
+.player-name { font-weight: 600; letter-spacing: 0.04em; color: var(--color-text); }
+.player-car { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 2px; letter-spacing: 0.03em; }
+.empty-row td { text-align: center !important; color: var(--color-text-faint); font-size: var(--text-sm); padding: var(--space-6) !important; font-style: italic; letter-spacing: 0.05em; }
+
+/* COURSE BANNER */
+.course-banner {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-red);
+  padding: var(--space-4) var(--space-6);
+  display: flex; align-items: center; gap: var(--space-6);
+  margin-bottom: var(--space-8);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  flex-wrap: wrap;
+}
+.course-banner-label { font-family: var(--font-jp); font-size: var(--text-xs); color: var(--color-text-faint); letter-spacing: 0.2em; text-transform: uppercase; }
+.course-banner-code { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-red); letter-spacing: 0.2em; text-shadow: 0 0 15px var(--color-red-glow); }
+.course-banner-desc { font-size: var(--text-xs); color: var(--color-text-muted); letter-spacing: 0.04em; margin-left: auto; }
+
+/* FOOTER */
+footer {
+  position: relative; z-index: 1; text-align: center;
+  padding: var(--space-8); border-top: 1px solid var(--color-border);
+  font-size: var(--text-xs); color: var(--color-text-faint);
+  letter-spacing: 0.15em; font-family: var(--font-jp);
+}
+
+/* SCROLL REVEAL */
+.fade-in { opacity: 1; }
+@supports (animation-timeline: scroll()) {
+  .fade-in {
+    opacity: 0; animation: reveal-fade linear both;
+    animation-timeline: view(); animation-range: entry 0% entry 60%;
+  }
+}
+@keyframes reveal-fade { to { opacity: 1; } }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .hero { padding: var(--space-8) var(--space-4) var(--space-6); }
+  .course-banner { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+  .course-banner-desc { margin-left: 0; }
+  .ranking-table thead { display: none; }
+  .ranking-table tbody td { display: block; padding: var(--space-1) var(--space-4); }
+  .ranking-table tbody tr { display: block; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+  .ranking-table tbody td:last-child { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  
+  <div class="hero-logo">
+    <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-label="FH6 Community Logo">
+      <polygon points="26,2 50,14 50,38 26,50 2,38 2,14" stroke="#E8001C" stroke-width="1.5" fill="none" opacity="0.5"/>
+      <polygon points="26,8 44,17 44,35 26,44 8,35 8,17" fill="#E8001C" opacity="0.12"/>
+      <text x="26" y="33" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="18" fill="#E8001C" letter-spacing="1">FH6</text>
+    </svg>
+  </div>
+  <h1 class="hero-title">CLASSEMENT<br><span>CHRONO</span></h1>
+  <p class="hero-subtitle">COMMUNAUTAIRE</p>
+  <p class="hero-desc">Prouve que tu es le meilleur pilote de chaque catégorie.<br>Un seul chrono par joueur — ton meilleur.</p>
+  <div class="hero-line"></div>
+</header>
+
+<nav class="nav-tabs" role="tablist">
+  <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('mvp', this)">👑 HOMMES À ABATTRE</button>
+  <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('ranking', this)">🏁 CLASSEMENTS</button>
+</nav>
+
+<main class="container">
+
+  <section class="tab-panel active" id="panel-mvp" role="tabpanel">
+    <h2 class="mvp-section-title">HOMMES À ABATTRE</h2>
+    
+    <div class="mvp-grid" id="mvp-grid"></div>
+  </section>
+
+  <section class="tab-panel" id="panel-ranking" role="tabpanel">
+    <h2 class="ranking-section-title">CLASSEMENTS PAR CATÉGORIE</h2>
+    
+    <div class="course-banner">
+      <div>
+        <div class="course-banner-label">Code de la course</div>
+        <div class="course-banner-code" id="course-code">— À VENIR —</div>
+      </div>
+      <div class="course-banner-desc">Recherche ce code dans "Épreuve personnalisée" du jeu</div>
+    </div>
+    <div id="rankings-container"></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>FH6 ・ CLASSEMENT COMMUNAUTAIRE ・ Mis à jour régulièrement</p>
+</footer>
+
+<script>
+// ============================================================
+//  ★ CONFIGURATION — Modifie ici pour mettre à jour
+// ============================================================
+
+const COURSE_CODE = "— À VENIR —"; // Remplace par le code une fois trouvé
+
+const CATEGORIES = [
+  { id: "X",    label: "X"    },
+  { id: "S2",   label: "S2"   },
+  { id: "S1",   label: "S1"   },
+  { id: "A",    label: "A"    },
+  { id: "B",    label: "B"    },
+  { id: "C",    label: "C"    },
+  { id: "D",    label: "D"    },
+];
+
+// FORMAT : { pseudo, car, time }   ex: { pseudo: "SpeedKing_BE", car: "Koenigsegg Jesko", time: "1:52.341" }
+// Ajoute les entrées ici au fur et à mesure
+const DATA = {
+  X:    { entries: [ { pseudo: "Allenfa", car: "BMW M4", time: "2:54.65" } ] },
+  S2:   { entries: [] },
+  S1:   { entries: [] },
+  A:    { entries: [] },
+  B:    { entries: [] },
+  C:    { entries: [] },
+  D:    { entries: [] },
+};
+
+// ============================================================
+//  Utilitaires
+// ============================================================
+function parseTime(t) {
+  const p = t.split(":");
+  return p.length === 2 ? parseFloat(p[0]) * 60000 + parseFloat(p[1]) * 1000 : parseFloat(t) * 1000;
+}
+function sortEntries(e) { return [...e].sort((a, b) => parseTime(a.time) - parseTime(b.time)); }
+function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+// ============================================================
+//  Rendu MVP
+// ============================================================
+function renderMVP() {
+  const grid = document.getElementById("mvp-grid");
+  grid.innerHTML = "";
+  CATEGORIES.forEach(cat => {
+    const e = sortEntries(DATA[cat.id].entries)[0] || null;
+    const card = document.createElement("div");
+    card.className = "mvp-card fade-in";
+    card.innerHTML = `
+      <div class="mvp-crown">👑</div>
+      <div class="mvp-card-cat">${cat.label}</div>
+      ${e
+        ? `<div class="mvp-name">${esc(e.pseudo)}</div><div class="mvp-car">${esc(e.car)}</div><div class="mvp-time">${esc(e.time)}</div>`
+        : `<div class="mvp-empty">Personne encore —<br>sois le premier !</div>`}
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ============================================================
+//  Rendu Classements
+// ============================================================
+function renderRankings() {
+  document.getElementById("course-code").textContent = COURSE_CODE;
+  const c = document.getElementById("rankings-container");
+  c.innerHTML = "";
+  const pos = ["pos-1","pos-2","pos-3"];
+  CATEGORIES.forEach(cat => {
+    const entries = sortEntries(DATA[cat.id].entries);
+    const block = document.createElement("div");
+    block.className = "category-block fade-in";
+    let rows = entries.length === 0
+      ? `<tr class="empty-row"><td colspan="3">Aucun chrono enregistré — sois le premier !</td></tr>`
+      : entries.map((e, i) => `
+          <tr>
+            <td style="width:44px"><span class="pos ${pos[i]||''}">${i+1}</span></td>
+            <td><div class="player-name">${esc(e.pseudo)}</div><div class="player-car">${esc(e.car)}</div></td>
+            <td>${esc(e.time)}</td>
+          </tr>`).join("");
+    block.innerHTML = `
+      <div class="category-header">
+        <div class="category-name">${cat.label}</div>
+        
+        <div class="category-count">${entries.length} pilote${entries.length>1?"s":""}</div>
+      </div>
+      <table class="ranking-table" aria-label="Classement ${cat.label}">
+        <thead><tr><th>#</th><th>Pilote / Voiture</th><th style="text-align:right">Chrono</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+    c.appendChild(block);
+  });
+}
+
+// ============================================================
+//  Tabs
+// ============================================================
+function switchTab(tab, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected","false"); });
+  document.getElementById("panel-"+tab).classList.add("active");
+  btn.classList.add("active"); btn.setAttribute("aria-selected","true");
+}
+
+renderMVP();
+renderRankings();
+</script>
+</body>
+</html>
